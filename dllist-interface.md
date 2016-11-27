@@ -44,7 +44,7 @@ argument: **after**, the element that we wish to insert this element after. **da
 
 ## append_dllist
 Insert an element last in the list.  
-signature: `struct DLL* append_dllist (struct DLL* list, void* data);`  
+signature: `struct DLL* append_dllist (struct DLL* list, void* data);`  next_dllist(list, 
 argument: **data**, the data we should point to.
 
 ## before_dllist
@@ -70,7 +70,14 @@ signature: `bool empty_dllist (struct DLL* list);`
 
 ## size_dllist
 Counts the number of elements in the list.
-signature: `int size_dllist(struct DLL* list);`  
+signature: `int size_dllist(struct DLL* list);`
+
+Example of a call to get the size of a list:
+```C
+struct DLL* list = new_dllist();
+/* ... inserts here ... */
+int len = size_dllist(list);
+```
 
 ## next_dllist
 Returns the next element after the element pointed to, or NULL if it is the last.  
@@ -106,7 +113,7 @@ argument: **elem**, the element we wish to follow the prev pointer on.
 
 Example, walk the whole list backwards:
 ```C
-for (struct DLL* at = prev(list, list); at; at = prev(list, at)) {
+for (struct DLL* at = prev_dllist(list, list); at; at = prev_dllist(list, at)) {
     /* do something here */
 }
 ```
@@ -123,7 +130,7 @@ Example: add 1 to each element in the list:
 void add_one(int* a) {
     *a ++;
 }
-map(list, add_one)
+map_dllist(list, add_one)
 ```
 
 ## filter_dllist
