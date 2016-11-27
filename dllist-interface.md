@@ -62,11 +62,19 @@ Remove element from a list. This will destroy the struct DLL that elem points to
 signature: `void* remove_dllist (struct DLL* list, struct DLL* elem);`  
 argument: **elem**, the element that should be removed from the list.
 
+
 # Inspectors
 
 ## empty_dllist
 Test to see if the list is empty.  
 signature: `bool empty_dllist (struct DLL* list);`  
+
+Example of a call to check if a list is empty:
+```C
+if (empty_dllist(list)) {
+    /* do something */
+}
+```
 
 ## size_dllist
 Counts the number of elements in the list.
@@ -74,8 +82,6 @@ signature: `int size_dllist(struct DLL* list);`
 
 Example of a call to get the size of a list:
 ```C
-struct DLL* list = new_dllist();
-/* ... inserts here ... */
 int len = size_dllist(list);
 ```
 
