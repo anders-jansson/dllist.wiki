@@ -77,17 +77,46 @@ Returns the next element after the element pointed to, or NULL if it is the last
 signature: `struct DLL* next_dllist (struct DLL* list, struct DLL* elem);`  
 argument: **elem**, the element that we wish to find the next element from.
 
+Example, walk the list:
+```C
+for (struct DLL* at = next_dllist(list, list); at; at = next_dllist(list, at)) {
+    /* do something here */
+}
+```
+
+Example, test if element is the last in list:
+```C
+if (next_dllist(list, at) == NULL) {
+   /* do something */
+}
+```
+
 ## prev_dllist
 Returns the previous element after the element pointed to, or NULL if it is the first.  
-signature: `struct DLL*  prev_dllist    (struct DLL* list, struct DLL* elem);`  
+signature: `struct DLL* prev_dllist (struct DLL* list, struct DLL* elem);`  
 argument: **elem**, the element we wish to follow the prev pointer on.
+
+Example, walk the whole list backwards:
+```C
+for (struct DLL* at = prev(list, list); at; at = prev(list, at)) {
+    /* do something here */
+}
+```
 
 # Higher order functions
 
 ## map_dllist
 Execute a function on each element in the list.  
 signature: `void map_dllist (struct DLL* list, void (*fn)(void *));`  
-argument: **fn**, this is the function that should be called on each data element.  
+argument: **fn**, this is the function that should be called on each data element.
+
+Example: add 1 to each element in the list:
+```C
+void add_one(int* a) {
+    *a ++;
+}
+map(list, add_one)
+```
 
 ## filter_dllist
 Returns a new list where the function of each element has returned true.  
