@@ -37,3 +37,18 @@ argument: fn_destroy_val, This is a function that gets the pointer of data and i
 Insert an element in the list after the element pointed to.  
 signature: `struct DLL* insert_dllist (struct DLL* list, struct DLL* after, void* data);`  
 argument: **after**, the element that we wish to insert this element after. **data**, the data we should point to.
+
+## append_dllist
+Insert an element last in the list.  
+signature: `struct DLL* append_dllist (struct DLL* list, void* data);`  
+argument: **data**, the data we should point to.
+
+## before_dllist
+Insert an element in the list before the element pointed to.  
+signature: `struct DLL*  before_dllist  (struct DLL* list, struct DLL* before, void* data);`  
+argument: **before**, the element that we wish to insert this element before. **data**, the data we should point to.
+
+## prepend_dllist
+Insert an element first in the list.
+signature: ``
+argument: 
