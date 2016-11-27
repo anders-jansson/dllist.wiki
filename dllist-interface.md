@@ -17,8 +17,23 @@ An interface to a list could vary a bit. Here is a summary and the descriptions 
 * **find_dllist** Returns the next elements that has true returned from the argument function.
 * **reduce_dllist** Reduces the list into an element. Example would be the sum of the elements in a list.
 
+(below the first argument to each function except creator takes a `struct DLL* list` argument. This is the list that we operate on so this will not be explained each time)
 
 ## new_dllist
-The function creates a new empty list where next and previous points to itself and the data pointer is NULL.
-The function interface is: `struct DLL* new_dllist();`
+The function creates a new empty list where next and previous points to itself and the data pointer is NULL.  
+signature: `struct DLL* new_dllist();`
 
+## destroy_dllist
+Destroys the dllist and all memory objects that is allocated by the list. The List will not be usable after this call.  
+signature: `void destroy_dllist (struct DLL* list, void (*fn_destroy_val)(void *));`  
+argument: fn_destroy_val, This is a function that gets the pointer of data and is responsible to destroy this element. It could be NULL and then the destroy_dllist will not try to destroy the element.
+
+## clean_dllist
+Empty the dllist and all memory objects that is allocated by the list. The List will be usable after this call and is empty.  
+signature: `void clean_dllist (struct DLL* list, void (*fn_destroy_val)(void *));`  
+argument: fn_destroy_val, This is a function that gets the pointer of data and is responsible to destroy this element. It could be NULL and then the clean_dllist will not try to destroy the element.
+
+## insert_dllist
+Insert an element in the list after the element pointed to.  
+signature: `struct DLL* insert_dllist (struct DLL* list, struct DLL* after, void* data);`  
+argument: **after**, the element that we wish to insert this element after. **data**, the data we should point to.
