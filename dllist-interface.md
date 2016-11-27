@@ -83,6 +83,14 @@ for (struct DLL* at = next_dllist(list, list); at; at = next_dllist(list, at)) {
     /* do something here */
 }
 ```
+or
+```C
+struct DLL* at = next_dllist(list, list);
+while (at!=NULL) {
+    /* do something */
+    at = next_dllist(list, at);
+}
+```
 
 Example, test if element is the last in list:
 ```C
