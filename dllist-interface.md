@@ -49,6 +49,29 @@ signature: `struct DLL*  before_dllist  (struct DLL* list, struct DLL* before, v
 argument: **before**, the element that we wish to insert this element before. **data**, the data we should point to.
 
 ## prepend_dllist
-Insert an element first in the list.
-signature: ``
-argument: 
+Insert an element first in the list.  
+signature: `struct DLL*  prepend_dllist (struct DLL* list, void* data);`  
+argument: **data**, the data we should point to.
+
+## remove_dllist
+Remove element from a list.  
+signature: `void* remove_dllist (struct DLL* list, struct DLL* elem);`  
+argument: **elem**, the element that should be removed from the list.
+
+## empty_dllist
+Test to see if the list is empty.  
+signature: `bool empty_dllist (struct DLL* list);`  
+
+## size_dllist
+Counts the number of elements in the list.
+signature: `int size_dllist(struct DLL* list);`  
+
+## next_dllist
+Returns the next element after the element pointed to, or NULL if it is the last.  
+signature: `struct DLL* next_dllist (struct DLL* list, struct DLL* elem);`  
+argument: **elem**, the element that we wish to find the next element from.
+
+## prev_dllist
+Returns the previous element after the element pointed to, or NULL if it is the first.  
+signature: `struct DLL*  prev_dllist    (struct DLL* list, struct DLL* elem);`  
+argument: **elem**, the element we wish to follow the prev pointer on.
