@@ -16,3 +16,9 @@ An interface to a list could vary a bit. Here is a summary and the descriptions 
 * **filter_dllist** Returns a new list where the function of each element has returned true.
 * **find_dllist** Returns the next elements that has true returned from the argument function.
 * **reduce_dllist** Reduces the list into an element. Example would be the sum of the elements in a list.
+
+
+## new_dllist
+The function creates a new empty list where next and previous points to itself and the data pointer is NULL.
+The function interface is: `struct DLL* new_dllist();`
+
