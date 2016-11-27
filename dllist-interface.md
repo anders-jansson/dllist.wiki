@@ -19,6 +19,8 @@ An interface to a list could vary a bit. Here is a summary and the descriptions 
 
 (below the first argument to each function except creator takes a `struct DLL* list` argument. This is the list that we operate on so this will not be explained each time)
 
+# Creators and destructors
+
 ## new_dllist
 The function creates a new empty list where next and previous points to itself and the data pointer is NULL.  
 signature: `struct DLL* new_dllist();`
@@ -26,12 +28,14 @@ signature: `struct DLL* new_dllist();`
 ## destroy_dllist
 Destroys the dllist and all memory objects that is allocated by the list. The List will not be usable after this call.  
 signature: `void destroy_dllist (struct DLL* list, void (*fn_destroy_val)(void *));`  
-argument: fn_destroy_val, This is a function that gets the pointer of data and is responsible to destroy this element. It could be NULL and then the destroy_dllist will not try to destroy the element.
+argument: **fn_destroy_val**, This is a function that gets the pointer of data and is responsible to destroy this element. It could be NULL and then the destroy_dllist will not try to destroy the element.
 
 ## clean_dllist
 Empty the dllist and all memory objects that is allocated by the list. The List will be usable after this call and is empty.  
 signature: `void clean_dllist (struct DLL* list, void (*fn_destroy_val)(void *));`  
-argument: fn_destroy_val, This is a function that gets the pointer of data and is responsible to destroy this element. It could be NULL and then the clean_dllist will not try to destroy the element.
+argument: **fn_destroy_val**, This is a function that gets the pointer of data and is responsible to destroy this element. It could be NULL and then the clean_dllist will not try to destroy the element.
+
+# Manipulators
 
 ## insert_dllist
 Insert an element in the list after the element pointed to.  
@@ -54,9 +58,11 @@ signature: `struct DLL*  prepend_dllist (struct DLL* list, void* data);`
 argument: **data**, the data we should point to.
 
 ## remove_dllist
-Remove element from a list.  
+Remove element from a list. This will destroy the struct DLL that elem points to, but it will not destroy the data as it will be returned to be handled outside the double linked list. 
 signature: `void* remove_dllist (struct DLL* list, struct DLL* elem);`  
 argument: **elem**, the element that should be removed from the list.
+
+# Inspectors
 
 ## empty_dllist
 Test to see if the list is empty.  
@@ -75,3 +81,55 @@ argument: **elem**, the element that we wish to find the next element from.
 Returns the previous element after the element pointed to, or NULL if it is the first.  
 signature: `struct DLL*  prev_dllist    (struct DLL* list, struct DLL* elem);`  
 argument: **elem**, the element we wish to follow the prev pointer on.
+
+# Higher order functions
+
+## map_dllist
+Execute a function on each element in the list.  
+signature: `void map_dllist (struct DLL* list, void (*fn)(void *));`  
+argument: **fn**, this is the function that should be called on each data element.  
+
+## filter_dllist
+Returns a new list where the function of each element has returned true.  
+signature: `struct DLL* filter_dllist (struct DLL* list, bool (*fn)(void *val));`
+argument: **fn**, a function that returns true or false for each element in the list that tells if the data element should be part of the new list.
+
+Example, get a list of all element that is even in a list:
+```C
+bool is_even(int* val) { 
+    return *val % 2 == 0;
+}
+
+struct DLL* evenlist = filter_dllist(list, is_even);
+```
+
+
+## find_dllist
+Returns the next elements that has true returned from the argument function.  
+signature: `struct DLL* find_dllist (struct DLL* list, bool (*fn)(void *val), struct DLL* after);`  
+argument: **fn**, a function that returns true if we have found the element we are looking for. **after** is the element we start to search on.
+
+Example, find all odd numbers:
+```C
+bool is_odd(int* val) {
+    return *val % 2 == 1;
+}
+for (struct DLL* at = find_dllist(list, is_odd, list); at; at=find_dllist(list, is_odd, at)) {
+    printf("Found odd number %d\n", *(int*)at->data);
+}
+```
+
+## reduce_dllist
+Reduces the list into an element. Example would be the sum of the elements in a list. 
+signature: `void* reduce_dllist (struct DLL* list, void* (*fn)(void *val, void *reduct), void *initial);`  
+argument: **fn**, is a function that will be called on each element with a current cumulation from the initial element. **initial** is the element accumulation that we start on.
+
+Example, sum of integers:
+```C
+int* sum_int_ptr(int* val, int* acc) {
+    *acc += *val; 
+    return acc;
+}
+int result = 0, sum;
+sum = *reduce_dllist(sum_int_ptr, &result);
+```
