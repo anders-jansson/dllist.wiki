@@ -18,5 +18,5 @@ So a list with 3 elements (that is not shown here) will look like this:
 ![alt text](https://github.com/anders-jansson/dllist/blob/master/design/2_list_with_3_elemenents.png "List with 3 elements")
 
 ## Interface
-In C there is no namespace features so the functions in an abstract data type (ADT) is appended with ```_dllist``` so we dont mix them up with other functions.
+The declaration of the interface is in the src/dllist.h file, and the [explanation of each function is here](https://github.com/anders-jansson/dllist/wiki/dllist-interface).
 
